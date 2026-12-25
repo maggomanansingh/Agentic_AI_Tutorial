@@ -1,0 +1,264 @@
+Usage:  docker [OPTIONS] COMMAND
+
+A self-sufficient runtime for containers
+
+Common Commands:
+  run         Create and run a new container from an image
+  exec        Execute a command in a running container
+  ps          List containers
+  build       Build an image from a Dockerfile
+  bake        Build from a file
+  pull        Download an image from a registry
+  push        Upload an image to a registry
+  images      List images
+  login       Authenticate to a registry
+  logout      Log out from a registry
+  search      Search Docker Hub for images
+  version     Show the Docker version information
+  info        Display system-wide information
+
+Management Commands:
+  agent*      Docker AI Agent Runner
+  ai*         Docker AI Agent - Ask Gordon
+  builder     Manage builds
+  buildx*     Docker Buildx
+  compose*    Docker Compose
+  container   Manage containers
+  context     Manage contexts
+  debug*      Get a shell into any image or container
+  desktop*    Docker Desktop commands
+  dhi*        CLI for managing Docker Hardened Images
+  extension*  Manages Docker extensions
+  image       Manage images
+  init*       Creates Docker-related starter files for your project
+  manifest    Manage Docker image manifests and manifest lists
+  mcp*        Docker MCP Plugin
+  model*      Docker Model Runner
+  network     Manage networks
+  offload*    Docker Offload
+  pass*       Docker Pass Secrets Manager Plugin (beta)
+  plugin      Manage plugins
+  scout*      Docker Scout
+  system      Manage Docker
+  volume      Manage volumes
+
+Swarm Commands:
+  swarm       Manage Swarm
+
+Commands:
+  attach      Attach local standard input, output, and error streams to a running container
+  commit      Create a new image from a container's changes
+  cp          Copy files/folders between a container and the local filesystem
+  create      Create a new container
+  diff        Inspect changes to files or directories on a container's filesystem
+  events      Get real time events from the server
+  export      Export a container's filesystem as a tar archive
+  history     Show the history of an image
+  import      Import the contents from a tarball to create a filesystem image
+  inspect     Return low-level information on Docker objects
+  kill        Kill one or more running containers
+  load        Load an image from a tar archive or STDIN
+  logs        Fetch the logs of a container
+  pause       Pause all processes within one or more containers
+  port        List port mappings or a specific mapping for the container
+  rename      Rename a container
+  restart     Restart one or more containers
+  rm          Remove one or more containers
+  rmi         Remove one or more images
+  save        Save one or more images to a tar archive (streamed to STDOUT by default)
+  start       Start one or more stopped containers
+  stats       Display a live stream of container(s) resource usage statistics
+  stop        Stop one or more running containers
+  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE
+  top         Display the running processes of a container
+  unpause     Unpause all processes within one or more containers
+  update      Update configuration of one or more containers
+  wait        Block until one or more containers stop, then print their exit codes
+
+Global Options:
+      --cloud string[="default"]   Use a cloud context, provisioning it
+                                   if necessary (optionally --cloud=NAME)
+      --config string              Location of client config files
+                                   (default "C:\\Users\\DELL\\.docker")
+  -c, --context string             Name of the context to use to connect
+                                   to the daemon (overrides DOCKER_HOST
+                                   env var and default context set with
+                                   "docker context use")
+  -D, --debug                      Enable debug mode
+  -H, --host string                Daemon socket to connect to
+  -l, --log-level string           Set the logging level ("debug",
+                                   "info", "warn", "error", "fatal")
+                                   (default "info")
+      --tls                        Use TLS; implied by --tlsverify
+      --tlscacert string           Trust certs signed only by this CA
+                                   (default
+                                   "C:\\Users\\DELL\\.docker\\ca.pem")
+      --tlscert string             Path to TLS certificate file (default
+                                   "C:\\Users\\DELL\\.docker\\cert.pem")
+      --tlskey string              Path to TLS key file (default
+                                   "C:\\Users\\DELL\\.docker\\key.pem")
+      --tlsverify                  Use TLS and verify the remote
+  -v, --version                    Print version information and quit
+
+Run 'docker COMMAND --help' for more information on a command.
+
+For more help on how to use Docker, head to https://docs.docker.com/go/guides/
+
+================ DOCKER COMMANDS ================
+
+docker run -it <image_name> : always spins up a new container for the image provided in commands
+
+-it : interactive terminal
+
+docker start <containerName> : it just starts the container
+docker stop <containerName> : it just stops the container
+
+docker exec <containerName> <command to be executed> : to run a command in container while staying in our terminal
+
+docker exec -it <containerName> bash : to run container in interactive mode
+
+docker images ls : to list all images
+docker container ls : to list all containers
+
+docker run -it -p <port_myM/C>:<image_port> <image_name> : maps the image port to local M/C port
+
+passing environment variables: 
+docker run -it -p <port_myM/C>:<image_port> -e key=value <image_name> : maps the image port to local M/C port
+
+
+========================= DOKER-COMPOSE =========================
+
+Docker Compose file (compose.yaml ya docker-compose.yml) ek YAML configuration file hoti hai jisme aap apne multi-container application ki saari services, networks, aur volumes ko ek hi jagah define karte hain.
+Isse aap alag-alag containers ke liye lambe docker run commands chalane ke bajay, sirf ek command (docker compose up) se poora setup start kar sakte hain.
+
+Docker Compose File Kyu Use Karte Hain?
+
+• Multiple Containers ko Ek Saath Manage Karna. Real-world projects mein sirf ek container nahi hota; jaise aapka Node.js backend, MongoDB database, aur Redis cache alag-alag containers mein chalte hain. Yeh file un sabko ek saath jodne ka kaam karti hai.
+• Single Command Setup. Baar-baar port mapping (-p), environment variables (-e), aur volumes (-v) likhne ki zaroorat nahi padti. Sab kuch file mein saved rehta hai.
+• Automatic Networking. Compose file mein likhi saari services by default ek hi network mein aa jaati hain, jisse woh ek-doosre se service name ke through baat kar sakti hain (jaise mongodb://mongo:27017).
+
+Ek Simple Example (compose.yaml)
+
+Maan lijiye aapko ek Node.js app aur MongoDB ek saath chalana hai, toh file aisi dikhegi:
+yaml
+services:
+  backend:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
+Use code with caution.
+
+Main Sections ka Matlab
+
+• services. Yahan aap apne containers (jaise backend, mongo, redis) ko define karte hain.
+• image ya build. Batata hai ki container kisi ready-made Docker Hub image (mongo:latest) se banega ya aapke local Dockerfile (build: .) se.
+• ports. Host machine ke port ko container ke port se map karta hai ("HostPort:ContainerPort").
+• volumes. Data ko permanent save rakhne ke liye use hota hai, taaki container delete hone par bhi database ka data safe rahe.
+• depends_on. Batata hai ki kaunsi service pehle start hogi (jaise backend se pehle mongo start ho).
+
+Node.js, PostgreSQL, MongoDB, Redis, aur Kafka stack ke liye ek ready-to-use compose.yaml file hai, jisme Kafka ko bina Zookeeper ke modern KRaft mode mein configure kiya gaya hai.
+Is setup mein saari services ek hi Docker network mein rahengi aur unka data named volumes mein safe rahega.
+
+compose.yaml File
+
+yaml
+services:
+  # 1. Node.js Backend Service
+  backend:
+    build: .
+    container_name: node_backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - POSTGRES_URI=postgres://admin:secretpassword@postgres:5432/mydb
+      - MONGO_URI=mongodb://mongo:27017/mydb
+      - REDIS_URL=redis://redis:6379
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      - postgres
+      - mongo
+      - redis
+      - kafka
+    restart: unless-stopped
+
+  # 2. PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secretpassword
+      POSTGRES_DB: mydb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 3. MongoDB Database
+  mongo:
+    image: mongo:latest
+    container_name: mongo_db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # 4. Redis Cache
+  redis:
+    image: redis:alpine
+    container_name: redis_cache
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # 5. Apache Kafka (KRaft Mode - Bina Zookeeper ke)
+  kafka:
+    image: apache/kafka:latest
+    container_name: kafka_broker
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+
+# Persistent Storage Volumes
+volumes:
+  postgres_data:
+  mongo_data:
+  redis_data:
+  kafka_data:
+Use code with caution.
+
+Zaroori Baatein (Hinglish Explanation)
+
+• Service Names hi Hostnames hain: Node.js app ke andar localhost use karne ke bajay service ka naam use karein—jaise postgres, mongo, redis, aur kafka:9092. Docker internally inhe resolve kar leta hai.
+• KRaft Mode Kafka: Purane Kafka setups mein ek alag zookeeper container lagana padta tha, lekin official apache/kafka image mein ab KRaft mode built-in aata hai, jisse ek container kam ho jaata hai aur RAM bachti hai.
+• Data Persistence: Neeche likhe volumes ensure karte hain ki agar aap docker compose down bhi chalayein, toh aapka Postgres, MongoDB, Redis, aur Kafka ka data delete na ho.
+• Start & Stop Commands:
+	• Chalane ke liye: docker compose up -d --build
+	• Band karne ke liye: docker compose down
